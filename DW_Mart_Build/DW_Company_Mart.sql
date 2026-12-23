@@ -35,12 +35,9 @@ WITH distinct_titles AS (
 ),
 numbered_titles AS (
     SELECT 
-        t1.job_title_short,
-        COUNT(t2.job_title_short) + 1 AS job_title_short_id
-    FROM distinct_titles t1
-    LEFT JOIN distinct_titles t2 
-        ON t2.job_title_short < t1.job_title_short
-    GROUP BY t1.job_title_short
+        job_title_short,
+        ROW_NUMBER() OVER (ORDER BY job_title_short) AS job_title_short_id
+    FROM distinct_titles
 )
 SELECT 
     job_title_short_id,
@@ -62,12 +59,9 @@ WITH distinct_titles AS (
 ),
 numbered_titles AS (
     SELECT 
-        t1.job_title,
-        COUNT(t2.job_title) + 1 AS job_title_id
-    FROM distinct_titles t1
-    LEFT JOIN distinct_titles t2 
-        ON t2.job_title < t1.job_title
-    GROUP BY t1.job_title
+        job_title,
+        ROW_NUMBER() OVER (ORDER BY job_title) AS job_title_id
+    FROM distinct_titles
 )
 SELECT 
     job_title_id,
@@ -93,14 +87,10 @@ WITH distinct_locations AS (
 ),
 numbered_locations AS (
     SELECT 
-        t1.job_country,
-        t1.job_location,
-        COUNT(t2.job_country) + 1 AS location_id
-    FROM distinct_locations t1
-    LEFT JOIN distinct_locations t2 
-        ON (t2.job_country < t1.job_country) 
-        OR (t2.job_country = t1.job_country AND t2.job_location < t1.job_location)
-    GROUP BY t1.job_country, t1.job_location
+        job_country,
+        job_location,
+        ROW_NUMBER() OVER (ORDER BY job_country, job_location) AS location_id
+    FROM distinct_locations
 )
 SELECT 
     location_id,

@@ -18,10 +18,10 @@
 .read Create_Priority_Mart.sql
 
 --Mart: Update Priority Mart--
-.read Create_Priority_Mart.sql
+.read Update_Priority_Mart.sql
 
 --Mart: Create Company Mart--
-DW_Company_Mart.sql
+.read DW_Company_Mart.sql
 
 --Duckdb: Database Access Link--Motherduck--
 -- ATTACH 'md:_share/dw_marts/1f6c6935-d6d9-40e5-a7b1-2b71319b8ab1'
